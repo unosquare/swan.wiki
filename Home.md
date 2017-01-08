@@ -26,5 +26,16 @@ This wiki is designed for application developers who wish to learn Swan mostly b
 
 * BitmapBuffer: It keeps coming up as a forum question all the time: efficiently converting back and forth between a bitmap and a byte array is not a straight-forward task for most. `BitmapBuffer` converts and image into an array of bytes, lets you change those bytes, and turn those bytes back into a `Bitmap`. -- And it does so very quickly and efficiently.
 
-* CSV Reader and Writer: A lot of the times, us developers are in need of a simple, lightweight CSV reader and writer. Swan provides both: It lets you write CSV data directly as a collection of values, a collection of strings or more conveniently, as objects. When it comes to reading CSV data, it can also parse it as objects or output the values of each row of CSV as a list of strings.
+* CsvReader and CsvWriter: A lot of the times, us developers are in need of a simple, lightweight CSV reader and writer. Swan provides both: It lets you write CSV data directly as a collection of values, a collection of strings or more conveniently, as objects. When it comes to reading CSV data, it can also parse it as objects or output the values of each row of CSV as a list of strings.
 
+* Json: An alternative to the beloved JSON.NET. Use this JSON serializer/deserializer for simple scenarios. It handles collections, arrays, objects and primitives seamlessly. It's fast, it avoids circular references automatically, and it is suitable for most, non-complex scenarios.
+
+* Connection: Represents a TCP network connection either on the server or on the client. It provides access to the input and output network streams. It is capable of working in 2 modes. Typically on the server side you will need to enable continuous reading and events. On the client side you may want to disable continuous reading and use the Read methods available. Use the Connection class to write client-server software.
+
+* ConnectionListener: TCP Listener manager with built-in events and asynchronous functionality. This networking component is typically used when writing server software.
+
+* JsonClient: Easily make authenticated or unauthenticated HTTP REST service calls from your application. It can be as easy as calling the GET method and parsing JSON data automatically: `var response = await JsonClient.Get<ServiceResponse>("https://www.some-domain-here.com/api");`
+
+* SmtpClient: The standard SMTP client in the .NET framework chokes when sending multiple items in parallel. Swan's SMTP client proves more robust and capable of handling simultaneous delivery of SMTP messages.
+
+* Extensions: Importing the `Unosquare.Swan` namespace will instantly give you a number of useful extension methods tailored for byte arrays, dates, strings, and value types in general. 
