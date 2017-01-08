@@ -15,3 +15,16 @@ This wiki is designed for application developers who wish to learn Swan mostly b
 * SettingsProvider: Provides an easy way of implementing JSON-based, strongly-typed configuration files that are well-documented. Simply create a POCO object, annotate your properties with `System.ComponentModel.DataAnnotations` such as `Display` and `DefaultValue` and start reading and writing settings via `SettingsProvider<MyAppSettings>.Instance`
 
 * SingletonBase: An abstract class that is used to implement the singleton pattern. Simply extend by declaring `class MySingleton : SignletonBase<MySingleton>` and ensure there is a private, parameterless constructor.
+
+* ArgumentParser: Provides a way to create an argument scheme for your CLI application, daemon or service. It allows you to document, validate and parse command-line arguments for your own application as a strongly typed object. Simply create a POCO, annotate its properties with `ArgumentOption` attributes and call `ArgumentParser.Default.ParseArguments(args, optionsInstance)`
+
+* DependencyContainer: A lightweight IoC Container to help you write applications that are decoupled from concrete types. It is capable of managing the life cycle of named and unnamed registrations. The recommended use of this component is to call it via `Runtime.Container`.
+
+* MessageHub: A simple Publisher-Subscriber pattern implementation. It's a good alternative when your application requires independent, long-running processes to communicate with each other without the need for events which can make code difficult to write and maintain. The recommended use of this component is to call it via `Runtime.Messages`.
+
+* ProcessRunner: A very easy-to-use process launcher. Good usage scenarios include reading the output stream of program that produces binary data such as a video encoder or video decoder, or simply implementing OS-specific functionality by calling the command and parsing the output. The `ProcessRunner` supports various ways of calling external processes but here is a very simple example: `var data = await ProcessRunner.GetProcessOutputAsync("dotnet", "--help");`
+
+* BitmapBuffer: It keeps coming up as a forum question all the time: efficiently converting back and forth between a bitmap and a byte array is not a straight-forward task for most. `BitmapBuffer` converts and image into an array of bytes, lets you change those bytes, and turn those bytes back into a `Bitmap`. -- And it does so very quickly and efficiently.
+
+* CSV Reader and Writer: A lot of the times, us developers are in need of a simple, lightweight CSV reader and writer. Swan provides both: It lets you write CSV data directly as a collection of values, a collection of strings or more conveniently, as objects. When it comes to reading CSV data, it can also parse it as objects or output the values of each row of CSV as a list of strings.
+
